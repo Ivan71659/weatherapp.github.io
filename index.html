@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Imperial+Script&display=swap" rel="stylesheet">
+  <title>Weather App</title>
+  
+  <style>
+    body {
+      background-color: #e3ccca;
+      font-weight: 400;
+      font-style: normal;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Weather App</h1>
+  <input type = "text" id = "city">
+    
+  <button onclick = "getCountry ()">Get Temperature</button>
+
+  <p id = "name"></p>
+  <p id = "region"></p>
+  <p id = "country"></p>
+  <p id = "temp_c"></p>
+  <p id = "temp_f"></p>
+  
+  <script>
+    async function getCountry () {	
+      var city = document.getElementById ("city").value;
+        
+      var link = `https://api.weatherapi.com/v1/current.json?key=896373c9f2bb491aae0153243240701&q=${city}`;
+      var response = await fetch (link);
+      var data = await response.json ();
+  
+      var country = data.location.country;
+      document.getElementById ("country").innerHTML = country;
+  
+      var name = data.location.name;
+      document.getElementById ("name").innerHTML = name;
+  
+      var region = data.location.region;
+      document.getElementById ("region").innerHTML = region;
+
+      var temp_c = data.current.temp_c;
+      document.getElementById ("temp_c").innerHTML = temp_c;
+
+      var temp_f = data.current.temp_f;
+      document.getElementById ("temp_f").innerHTML = temp_f;
+    }
+  </script>
+</body>
+</html>
